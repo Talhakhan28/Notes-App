@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Notes | NotesApp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ef4444',
+            secondary: '#1f2937',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-gradient-to-r from-red-600 to-pink-500 shadow-lg p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-extrabold tracking-wide">📝 NotesApp</h1>
+    <div class="space-x-4">
+      <a href="/notes/add" class="bg-white text-red-600 font-semibold px-4 py-2 rounded-full shadow-md hover:bg-gray-100 transition-all duration-300">
+        + Add Note
+      </a>
+      <a href="/auth/logout" class="text-white hover:text-gray-200 transition-all">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Section -->
+  <main class="p-10 max-w-7xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-10 text-red-400">My Notes</h2>
+
+    <% if (notes.length === 0) { %>
+      <div class="flex flex-col items-center justify-center mt-20">
+        <img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png" class="w-24 mb-6 opacity-80" alt="Empty Notes">
+        <p class="text-gray-400 text-lg">No notes yet. <a href="/notes/add" class="text-red-400 font-semibold hover:underline">Create your first note!</a></p>
+      </div>
+    <% } else { %>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% notes.forEach(note => { %>
+          <div class="bg-gray-800 p-6 rounded-2xl shadow-lg transform hover:scale-[1.03] transition duration-300 hover:shadow-red-500/40">
+            <h3 class="text-2xl font-semibold text-red-400 mb-2"><%= note.title %></h3>
+            <p class="text-gray-300 mb-4 line-clamp-4"><%= note.content %></p>
+            <div class="flex justify-between items-center text-sm">
+              <a href="/notes/edit/<%= note._id %>" class="bg-yellow-500 text-black px-3 py-1 rounded-full font-medium hover:bg-yellow-400 transition">
+                ✏️ Edit
+              </a>
+              <a href="/notes/delete/<%= note._id %>" class="bg-red-500 text-white px-3 py-1 rounded-full font-medium hover:bg-red-400 transition">
+                🗑️ Delete
+              </a>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+
+    <% } %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 text-gray-500 text-sm mt-12 border-t border-gray-700">
+    © <%= new Date().getFullYear() %> NotesApp — Crafted with ❤️ by Talha Khan
+  </footer>
+
+</body>
+</html>

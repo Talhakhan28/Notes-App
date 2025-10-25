@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Notes App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 flex items-center justify-center h-screen text-white">
+  <div class="bg-gray-800 p-8 rounded-xl w-96">
+    <h2 class="text-3xl mb-6 text-center text-red-400 font-bold">Login</h2>
+    <% if (message.length > 0) { %>
+      <p class="text-red-400 mb-4"><%= message %></p>
+    <% } %>
+    <form action="/auth/login" method="POST">
+      <input type="email" name="email" placeholder="Email" class="w-full mb-3 p-3 rounded bg-gray-700" required>
+      <input type="password" name="password" placeholder="Password" class="w-full mb-4 p-3 rounded bg-gray-700" required>
+      <button class="w-full bg-red-500 hover:bg-red-600 p-3 rounded">Login</button>
+    </form>
+    <p class="mt-4 text-center">No account? <a href="/auth/register" class="text-red-400">Register</a></p>
+  </div>
+</body>
+</html>
